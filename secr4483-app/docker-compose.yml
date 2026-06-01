@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  secr4483-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: secr4483-learning-hub
+    ports:
+      - "3000:80"        # Access at http://localhost:3000
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    labels:
+      - "com.secr4483.description=SECR4483 Secure Programming Learning Hub"
+      - "com.secr4483.version=1.0.0"
+
+# ─── To run ───────────────────────────────────
+# docker compose up --build       (first time)
+# docker compose up -d            (background)
+# docker compose down             (stop)
+# docker compose logs -f          (live logs)
